@@ -325,6 +325,7 @@ Rules:
       }
     : isCheckoutOrTrack
       ? {
+          add_to_cart: allTools.add_to_cart,
           view_cart: allTools.view_cart,
           update_cart_item: allTools.update_cart_item,
           remove_from_cart: allTools.remove_from_cart,
