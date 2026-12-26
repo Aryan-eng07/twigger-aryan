@@ -15,8 +15,11 @@ export function createDb(connectionString?: string) {
     throw new Error("DATABASE_URL is required to initialize PostgreSQL connection");
   }
   const needsSsl = url.includes("sslmode=require") || url.includes("aivencloud.com");
+  const cleanUrl = needsSsl
+    ? url.replace(/([?&])sslmode=[^&]+(&|$)/, (_, p1, p2) => (p2 ? p1 : ""))
+    : url;
   const pool = new Pool({
-    connectionString: url,
+    connectionString: cleanUrl,
     max: 15,
     ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   });
