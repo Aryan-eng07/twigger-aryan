@@ -8,12 +8,12 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const TWIGGY_SERVER_URL = process.env.TWIGGY_SERVER_URL ?? "http://localhost:4000";
+const TWIGGY_SERVER_URL = (process.env.TWIGGY_SERVER_URL ?? "http://localhost:4000").replace(/\/+$/, "");
 
 function pickModel() {
   if (process.env.GEMINI_API_KEY) {
     const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
-    return google(process.env.LLM_PRIMARY_MODEL ?? "gemini-2.5-flash");
+    return google(process.env.LLM_PRIMARY_MODEL ?? "gemini-3.5-flash-lite");
   }
   if (process.env.OPENROUTER_API_KEY) {
     const openrouter = createOpenAI({
