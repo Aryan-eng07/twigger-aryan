@@ -11,6 +11,13 @@ export const maxDuration = 60;
 const TWIGGY_SERVER_URL = (process.env.TWIGGY_SERVER_URL ?? "http://localhost:4000").replace(/\/+$/, "");
 
 function pickModel() {
+  if (process.env.GROQ_API_KEY) {
+    const groq = createOpenAI({
+      baseURL: "https://api.groq.com/openai/v1",
+      apiKey: process.env.GROQ_API_KEY,
+    });
+    return groq(process.env.GROQ_MODEL ?? "openai/gpt-oss-20b");
+  }
   if (process.env.GEMINI_API_KEY) {
     const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
     return google(process.env.LLM_PRIMARY_MODEL ?? "gemini-3.5-flash-lite");
@@ -22,15 +29,8 @@ function pickModel() {
     });
     return openrouter(process.env.LLM_FALLBACK_MODEL ?? "google/gemini-2.5-flash");
   }
-  if (process.env.GROQ_API_KEY) {
-    const groq = createOpenAI({
-      baseURL: "https://api.groq.com/openai/v1",
-      apiKey: process.env.GROQ_API_KEY,
-    });
-    return groq(process.env.GROQ_MODEL ?? "openai/gpt-oss-120b");
-  }
   throw new Error(
-    "No LLM API key configured. Set GEMINI_API_KEY, OPENROUTER_API_KEY, or GROQ_API_KEY."
+    "No LLM API key configured. Set GROQ_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY."
   );
 }
 

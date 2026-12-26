@@ -195,9 +195,9 @@ export default function GenieHomePage() {
 
   const suggestionChips = [
     ...(usualHint ? [usualHint] : []),
-    `Find top-rated ${mealPeriod.toLowerCase()} options under ₹300`,
-    "Bina pyaz lehsun Jain food dikhao under ₹400",
-    "Teekha biryani near me within 35 mins",
+    "Find top-rated South Indian dosa under ₹350",
+    "Find spicy noodles under ₹300",
+    "Teekha biryani near me within 40 mins",
     "Show my current cart",
   ];
 
