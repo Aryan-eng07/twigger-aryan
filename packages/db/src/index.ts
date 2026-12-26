@@ -14,7 +14,12 @@ export function createDb(connectionString?: string) {
   if (!url) {
     throw new Error("DATABASE_URL is required to initialize PostgreSQL connection");
   }
-  const pool = new Pool({ connectionString: url, max: 15 });
+  const needsSsl = url.includes("sslmode=require") || url.includes("aivencloud.com");
+  const pool = new Pool({
+    connectionString: url,
+    max: 15,
+    ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+  });
   const db = drizzle(pool, { schema });
   return { db, pool };
 }
