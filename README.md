@@ -79,6 +79,30 @@ pnpm dev
 - **API & Remote MCP Server:** `http://localhost:4000` (`/mcp`, `/healthz`)
 - **Demo Account:** `demo@twiggy.local` / `twiggy-demo-123`
 
+## How to Get a Test Token (MCP Eval Contract)
+
+Create a fresh isolated user and receive a Bearer token usable directly against **`/mcp`**:
+
+```bash
+curl -X POST https://twigger-aryan.onrender.com/api/eval/token \
+  -H "Content-Type: application/json" \
+  -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
+```
+
+Response (`200 OK`):
+```json
+{ "token": "twg_..." }
+```
+
+Supported values:
+- **`diet`:** `"veg" | "jain" | "eggetarian" | "nonveg"`
+- **`allergens`:** any subset of `["dairy", "gluten", "soy", "peanut", "tree_nut", "egg", "shellfish"]` (also normalizes synonyms & Hinglish terms like `peanuts`, `moongfali`, `eggs`, `anda`, `nuts`, `milk`, `wheat`)
+- **`city`:** `"Bengaluru" | "Mumbai" | "Delhi" | "Hyderabad" | "Chennai" | "Pune"`
+- **`budget`:** optional positive number in INR (defaults to `500`)
+
+Use the returned token as `Authorization: Bearer <token>` on **`POST https://twigger-aryan.onrender.com/mcp`** (Streamable HTTP). Available required tools:
+`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order` *(returns `confirmation_id`)*, `place_order` *(requires valid single-use `confirmation_id`)*, `track_order`, `cancel_order`.
+
 ## Verification Commands
 
 ```powershell
