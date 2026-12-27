@@ -57,6 +57,8 @@ Run against PostgreSQL (`twiggy-postgres`: 120 restaurants, 3,000 dishes) and Fa
 
 ## Quick Start (Docker + pnpm)
 
+1. Copy `.env.example` to `.env` (and `apps/web/.env.local` with `GROQ_API_KEY` or `GEMINI_API_KEY`, `NEXT_PUBLIC_API_BASE_URL`, and `TWIGGY_SERVER_URL`).
+2. Start PostgreSQL, install deps, push schema, seed data, and run dev:
 ```powershell
 docker compose up -d
 pnpm install
@@ -65,6 +67,12 @@ pnpm db:seed
 pnpm dev
 ```
 
+### Live Deployments
+- **Web App (Vercel):** `https://twigger-aryan.vercel.app`
+- **API & Remote MCP (Render):** `https://twigger-aryan.onrender.com` (`/mcp`, `/healthz`)
+- **Database:** Aiven PostgreSQL (120 restaurants, 3,000 dishes)
+
+### Local URLs & Test Login
 - **Web App (Genie Chat):** `http://localhost:3000`
 - **Browse Restaurants & Menus:** `http://localhost:3000/browse`
 - **Profile, Diet & Orders:** `http://localhost:3000/profile`
@@ -80,3 +88,9 @@ pnpm build              # Production build
 pnpm test:adversarial   # Hidden adversarial security tests (against live server)
 pnpm eval               # 40-intent MCP evaluation suite (against live server)
 ```
+
+## AI Usage Log
+
+- **Planning & Scaffolding:** Used **Antigravity** (AI coding assistant) to structure the monorepo plan, Drizzle schema, deterministic `PolicyEngine`, Fastify + Streamable HTTP MCP server, Next.js 15 UI, and eval harness.
+- **Debugging & Hardening:** Used AI assistance to diagnose and fix Fastify CORS preflight methods (`PATCH`/`DELETE`), Aiven Postgres SSL (`sslmode` override), Gemini 3.x multi-step tool-call behavior (`@ai-sdk/google`), dynamic tool pruning for Groq rate limits, and strict dish-level restaurant filtering in `/browse`.
+- **Verification & Guardrails:** All critical correctness invariants (`PolicyEngine`, integer paise math, `confirmation_id` hashing/TTL/version checks, `FOR UPDATE SKIP LOCKED` poller, and `14/14` adversarial tests + `40/40` MCP evals) were verified programmatically against live PostgreSQL and deployed endpoints.
